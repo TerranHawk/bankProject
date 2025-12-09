@@ -33,10 +33,9 @@ public class Bank  {
     }
 
     // add an account to the accounts array
-    public boolean addAccount(Account acct) {
+    public void addAccount(Account acct) {
         accounts[numberOfAccounts] = acct;
    //  System.out.print("Added account information: " + accounts[numberOfAccounts]);
-        return false;
     }
 // change transaction to look like the loadAccount
     public boolean accountTransactions(String line) throws FileNotFoundException {
