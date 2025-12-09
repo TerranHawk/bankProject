@@ -8,15 +8,10 @@ public class Transaction {
             return accountBalance;
         }
             else if (transactionType == "transaction") {
-              loadTransfer(accountBalance, recieverBalance, transactionAmount);
+            accountBalance = accountBalance - transactionAmount;
+            recieverBalance = recieverBalance + transactionAmount;
             }
         return accountBalance;
-    }
-
-    public static double loadTransfer(double senderBalance, double recieverBalance, double transactionAmount) {
-    senderBalance = senderBalance - transactionAmount;
-    recieverBalance = recieverBalance + transactionAmount;
-        return senderBalance;
     }
 }
 

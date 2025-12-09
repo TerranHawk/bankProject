@@ -47,8 +47,6 @@ public class Bank  {
                 String lineTransaction = sc.nextLine();
                 String[] tokens = line.split(",");
                 String accountID = tokens[1];
-
-
             }
         }
         return false;
