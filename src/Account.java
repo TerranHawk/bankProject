@@ -5,11 +5,10 @@ public class Account {
         String accountID = tokens[1];
         String accountOwner = tokens[2];
         double accountBalance = Double.parseDouble(tokens[3]);
-        return newAccount(accountType, accountID, accountOwner, accountBalance);
+        Account newAccount(accountType, accountID, accountOwner, accountBalance);
     }
-    public newAccount(String accountType, String AccountID, String accountOwner, double accountBalance) {
+    public Account newAccount(String accountType, String AccountID, String accountOwner, double accountBalance) {
 
-        return accountType;
     }
 }
 

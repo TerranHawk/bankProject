@@ -46,10 +46,10 @@ public class Bank  {
             while (sc.hasNextLine()) { // checks each line from the CSV file to check for a valid account for a transaction
                 String lineTransaction = sc.nextLine();
                 String[] tokens = line.split(",");
-                String accountID = tokens[0];
+                String accountID = tokens[1];
+
 
             }
-            Transaction.loadTransaction(line);
         }
         return false;
     }
