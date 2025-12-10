@@ -5,6 +5,7 @@ import java.util.Scanner;
 
 public class Bank  {
     public Account[] accounts;
+    private Audit audit;
     int numberOfAccounts = 0;
     public Bank () throws FileNotFoundException {
         accounts = new Account[10000];
@@ -20,8 +21,15 @@ public class Bank  {
             Scanner sc = new Scanner(file);
             while (sc.hasNextLine()) { // checks each line from the CSV file to load an account
                 String line = sc.nextLine();
-                accounts[numberOfAccounts] = new Account(line);
-                numberOfAccounts++;
+                String[] tokens = line.split(",");
+                Account account = new Account(tokens[0], tokens[1], tokens[2], tokens[3]);
+                if (searchAccount(tokens[1]) != -1) {
+                    Audit.write(account, " is assigned an already used ID");
+                }
+                else {
+                    addAccount(account);
+                }
+
             }
             return true;
         }  catch (FileNotFoundException exception) {
@@ -29,7 +37,19 @@ public class Bank  {
         }
 
     }
+    public void addAccount(Account account) {
+        accounts[numberOfAccounts] = account;
+        numberOfAccounts++;
+    }
 
+    public int searchAccount(String accountID) {
+        for (int i=0; i < numberOfAccounts; i++) {
+            if (Objects.equals(accounts[i].getID(), accountID)) {
+                return i;
+            }
+            }
+        return -1; // returns -1 if no account exists
+    }
     public boolean accountTransactions(String line) throws FileNotFoundException {
             File file = new File (line);
             Scanner sc = new Scanner(file);
@@ -38,19 +58,7 @@ public class Bank  {
                 String[] tokens = lineTransaction.split(",");
                 String transactionType = tokens[0];
                 String accountID = tokens[1];
-                double transactionAmount = Double.parseDouble(tokens[2]);
-                for (int j=0; j < accounts.length; j++) {
-                    if (Objects.equals(accounts[j].getID(), accountID)) {
-                        double accountBalance = accounts[j].getBalance();
-                        if (Objects.equals(accounts[j].getType(), "savings") && transactionAmount > 350 && Objects.equals(transactionType, "withdrawal")) {
-                                    // savings withdraw limit
-                                    break;
-                        }
-                        Transaction.loadTransaction(transactionType, accountBalance, transactionAmount);
-                    if (accounts[j].getID() == null);
-                         break;
-                    }
-                }
+
             }
         return true;
     }

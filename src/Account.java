@@ -3,14 +3,14 @@ public class Account {
     public String accountID;
     public String accountOwner;
     public double accountBalance;
-    public Account (String line) {
-        String[] tokens = line.split(",");
-        this.accountType = tokens[0];
-        this.accountID = tokens[1];
-        this.accountOwner = tokens[2];
-        this.accountBalance = Double.parseDouble(tokens[3]);
-    }
 
+
+    public Account (String type, String ID, String owner, String balance) {
+        this.accountType = type;
+        this.accountID = ID;
+        this.accountOwner = owner;
+        this.accountBalance = Double.parseDouble(balance);
+    }
     public double getBalance() {
         return accountBalance;
     }
