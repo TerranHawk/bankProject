@@ -1,5 +1,6 @@
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.Objects;
 import java.util.Scanner;
 
 public class Bank  {
@@ -19,11 +20,8 @@ public class Bank  {
             Scanner sc = new Scanner(file);
             while (sc.hasNextLine()) { // checks each line from the CSV file to load an account
                 String line = sc.nextLine();
-                Account acct = Account.fromCSV(line); // calls Account class
-                if (acct != null) { // checks if the Account is valid
-                    numberOfAccounts++;
-                    addAccount(acct);
-                }
+                accounts[numberOfAccounts] = new Account(line);
+                numberOfAccounts++;
             }
             return true;
         }  catch (FileNotFoundException exception) {
@@ -32,24 +30,26 @@ public class Bank  {
 
     }
 
-    // add an account to the accounts array
-    public void addAccount(Account acct) {
-        accounts[numberOfAccounts] = acct;
-   //  System.out.print("Added account information: " + accounts[numberOfAccounts]);
-    }
-// change transaction to look like the loadAccount
     public boolean accountTransactions(String line) throws FileNotFoundException {
-        for (int i=0; i < accounts.length; i++) {
-
             File file = new File (line);
             Scanner sc = new Scanner(file);
             while (sc.hasNextLine()) { // checks each line from the CSV file to check for a valid account for a transaction
                 String lineTransaction = sc.nextLine();
-                String[] tokens = line.split(",");
+                String[] tokens = lineTransaction.split(",");
+                String transactionType = tokens[0];
                 String accountID = tokens[1];
+                double transactionAmount = Double.parseDouble(tokens[2]);
+                for (int j=0; j < accounts.length; j++) {
+                    if (Objects.equals(accounts[j].getID(), accountID)) {
+                        double accountBalance = accounts[j].getBalance();
+                        Transaction.loadTransaction(transactionType, accountBalance, transactionAmount);
+                        System.out.println((transactionType + ": " + transactionAmount + " on account " + accountID + ". Current balance: " + accountBalance)); //
+                    if (accounts[j].getID() == null);
+                         break;
+                    }
+                }
             }
-        }
-        return false;
+        return true;
     }
 
 

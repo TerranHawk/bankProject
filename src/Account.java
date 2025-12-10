@@ -1,14 +1,27 @@
 public class Account {
-    public static Account fromCSV(String line) {
+    private String accountType;
+    public String accountID;
+    public String accountOwner;
+    public double accountBalance;
+    public Account (String line) {
         String[] tokens = line.split(",");
-        String accountType = tokens[0];
-        String accountID = tokens[1];
-        String accountOwner = tokens[2];
-        double accountBalance = Double.parseDouble(tokens[3]);
-        Account newAccount(accountType, accountID, accountOwner, accountBalance);
+        this.accountType = tokens[0];
+        this.accountID = tokens[1];
+        this.accountOwner = tokens[2];
+        this.accountBalance = Double.parseDouble(tokens[3]);
     }
-    public Account newAccount(String accountType, String AccountID, String accountOwner, double accountBalance) {
 
+    public double getBalance() {
+        return accountBalance;
+    }
+    public String getType() {
+        return accountType;
+    }
+    public String getAccountOwner() {
+        return accountOwner;
+    }
+    public String getID() {
+        return accountID;
     }
 }
 

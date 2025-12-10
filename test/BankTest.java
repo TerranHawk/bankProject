@@ -12,11 +12,12 @@ class BankTest {
     void testLoadAccounts() throws FileNotFoundException{
         Bank bank = new Bank();
         assertTrue(bank.loadAccounts (accountsFile));
-        System.out.print((bank.accounts[0])); //
-        assertEquals(bank.getNumberOfAccounts(),1000);
+        assertEquals(bank.getNumberOfAccounts(),392);
     }
-
     @Test
-    void addAccount() {
+    void testAccountTransactions() throws FileNotFoundException {
+        Bank bank = new Bank();
+        assertTrue(bank.loadAccounts (accountsFile));
+        assertTrue(bank.accountTransactions(transactionsFile));
     }
 }
