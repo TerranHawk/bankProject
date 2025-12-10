@@ -42,8 +42,11 @@ public class Bank  {
                 for (int j=0; j < accounts.length; j++) {
                     if (Objects.equals(accounts[j].getID(), accountID)) {
                         double accountBalance = accounts[j].getBalance();
+                        if (Objects.equals(accounts[j].getType(), "savings") && transactionAmount > 350 && Objects.equals(transactionType, "withdrawal")) {
+                                    // savings withdraw limit
+                                    break;
+                        }
                         Transaction.loadTransaction(transactionType, accountBalance, transactionAmount);
-                        System.out.println((transactionType + ": " + transactionAmount + " on account " + accountID + ". Current balance: " + accountBalance)); //
                     if (accounts[j].getID() == null);
                          break;
                     }
