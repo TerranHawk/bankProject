@@ -23,8 +23,8 @@ public class Bank  {
                 String line = sc.nextLine();
                 String[] tokens = line.split(",");
                 Account account = new Account(tokens[0], tokens[1], tokens[2], tokens[3]);
-                if (searchAccount(tokens[1]) != -1) {
-                    Audit.write(account, " is assigned an already used ID");
+                if (searchAccount(tokens[1]) != null) {
+                    Audit.write(account, " is assigned to an already used ID");
                 }
                 else {
                     addAccount(account);
@@ -42,23 +42,26 @@ public class Bank  {
         numberOfAccounts++;
     }
 
-    public int searchAccount(String accountID) {
+    public Account searchAccount(String accountID) {
         for (int i=0; i < numberOfAccounts; i++) {
             if (Objects.equals(accounts[i].getID(), accountID)) {
-                return i;
+                return accounts[i];
             }
             }
-        return -1; // returns -1 if no account exists
+        return null; // returns -1 if no account exists
     }
     public boolean accountTransactions(String line) throws FileNotFoundException {
             File file = new File (line);
             Scanner sc = new Scanner(file);
             while (sc.hasNextLine()) { // checks each line from the CSV file to check for a valid account for a transaction
                 String lineTransaction = sc.nextLine();
-                String[] tokens = lineTransaction.split(",");
-                String transactionType = tokens[0];
-                String accountID = tokens[1];
+                Transaction trs = Transaction.create(lineTransaction);
+                if (searchAccount(accountID) != null) {
 
+                }
+                else {
+                    Audit.write(null, "! No account exist.");
+                }
             }
         return true;
     }
