@@ -46,7 +46,7 @@ public class Bank  {
         for (int i=0; i < numberOfAccounts; i++) {
             if (Objects.equals(accounts[i].getID(), accountID)) {
                 return accounts[i];
-            }
+                }
             }
         return null; // returns -1 if no account exists
     }
@@ -55,9 +55,11 @@ public class Bank  {
             Scanner sc = new Scanner(file);
             while (sc.hasNextLine()) { // checks each line from the CSV file to check for a valid account for a transaction
                 String lineTransaction = sc.nextLine();
-                Transaction trs = Transaction.create(lineTransaction);
-                if (searchAccount(accountID) != null) {
-
+                String[] tokens = lineTransaction.split(",");
+                String accountID = tokens[1];
+                Account acct = (searchAccount(accountID));
+                if (acct != null) {
+                    new Transaction(lineTransaction, acct);
                 }
                 else {
                     Audit.write(null, "! No account exist.");

@@ -1,19 +1,35 @@
-abstract class Transaction {
+import java.util.Objects;
 
-    public static Transaction create (String line) {
+class Transaction {
+
+    public Transaction (String line, Account acct) {
         String[] tokens = line.split(",");
+        System.out.println(tokens[0]);
+        amount = Double.parseDouble(tokens[2]);
+        if (Objects.equals(tokens[0], "deposit")) {
+            Account.performCredit(amount);
+            Audit.write(acct, "deposited" + amount);
 
-        return tokens;
-    }
-    public void execute(Bank bank) {
-
+        }
+        else {
+            Account.performDebit(amount);
+            if (amount != -1) {
+                Audit.write(acct, "withdrew" + amount);
+            }
+            else {
+                Audit.write(acct, "can not withdraw an amount greater than balance");
+            }
+        }
     }
 
     private static String account_ID;
+    private static double amount;
     public String getAccountID() {
         return account_ID;
     }
-    public double amount;
+    public double getAmount() {
+        return amount;
+    }
 
 }
 
