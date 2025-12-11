@@ -1,8 +1,11 @@
+import org.junit.jupiter.api.Test;
+
+import java.io.FileNotFoundException;
+
 class TransactionTest {
-    String transactionType = "deposit";
-    double accountBalance = 1000;
-    double transactionAmount = 10000;
 
-
-
+    @Test
+    void testFailure() throws FileNotFoundException {
+        Transaction transaction = new Transaction("deposit,vc906780,766.53", null);
+    }
 }

@@ -27,7 +27,7 @@ class Transaction {
     public String getAccountID() {
         return account_ID;
     }
-    public double getAmount() {
+    public static double getAmount() {
         return amount;
     }
 
